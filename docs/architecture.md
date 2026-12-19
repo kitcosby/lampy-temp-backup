@@ -13,6 +13,7 @@ flowchart LR
     E1["Kit"]
     E2["Forum stack working tree"]
     E3["Future reader"]
+    E4["GitHub"]
 
     subgraph SB["lampy-temp-backup archive — system boundary"]
         S0("lampy-temp-backup archive")
@@ -21,7 +22,8 @@ flowchart LR
     E2 -->|"codebase snapshot"| S0
     E1 -->|"completeness verification"| S0
     E1 -->|"amended files"| S0
-    S0 -->|"requested snapshot files"| E3
+    S0 -->|"hosted repo"| E4
+    E4 -->|"git read or clone: requested snapshot files"| E3
 ```
 
 ## 2. Level-1 data flow diagram
